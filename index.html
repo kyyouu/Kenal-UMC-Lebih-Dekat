@@ -1,0 +1,1759 @@
+<!DOCTYPE html>
+<html lang="id">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Kenal UMC Lebih Dekat – Universitas Muhammadiyah Cirebon</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Poppins:wght@400;500;600;700;900&display=swap"
+    rel="stylesheet" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
+  <style>
+    *,
+    *::before,
+    *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0
+    }
+
+    :root {
+      /* ── UMC Brand & Accent Palette ── */
+      --umc-red: #C30022;
+      --umc-red-dark: #820012;
+      --umc-red-light: #FF9AA8;
+      --umc-white: #FFFFFF;
+      --umc-black: #1A0A2E;
+      --umc-gold: #FFD700;
+      --umc-gold-dark: #F59E0B;
+      --umc-spark: #FF8C00;
+      --umc-sky: #00C8FF;
+      --umc-mint: #00E5A0;
+      --umc-purple: #A855F7;
+      --umc-pink: #FF6EB4;
+      /* backgrounds */
+      --bg-land: linear-gradient(160deg, var(--umc-red) 0%, #E41025 32%, #FF8A3D 62%, #FFD700 100%);
+      --bg-quiz: linear-gradient(160deg, var(--umc-red-dark) 0%, var(--umc-red) 35%, #A855F7 70%, #1A0A2E 100%);
+      --bg-wheel: linear-gradient(160deg, #6E0715 0%, var(--umc-red) 40%, #FF8C00 70%, #FFD700 100%);
+    }
+
+    body {
+      font-family: 'Poppins', sans-serif;
+      background: linear-gradient(135deg, #FF3D55 0%, #C30022 18%, #7A0012 42%, #1A0A2E 68%, #3D0020 85%, #C30022 100%);
+      background-size: 300% 300%;
+      animation: bgFlow 14s ease infinite;
+      color: var(--umc-white);
+      min-height: 100vh;
+      overflow-x: hidden;
+    }
+
+    @keyframes bgFlow {
+      0%   { background-position: 0% 50%; }
+      50%  { background-position: 100% 50%; }
+      100% { background-position: 0% 50%; }
+    }
+
+    /* ── SCREEN SYSTEM ── */
+    .screen {
+      display: none;
+      min-height: 100vh;
+      position: relative
+    }
+
+    .screen.active {
+      display: flex;
+      flex-direction: column
+    }
+
+    /* ── PARTICLE CANVAS ── */
+    #particles {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      z-index: 0
+    }
+
+    /* ══════════════════════ LANDING ══════════════════════ */
+    #landing {
+      background: var(--bg-land);
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 2rem 1rem;
+      overflow: hidden;
+    }
+
+    /* Floating confetti shapes */
+    #landing::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      z-index: 0;
+      background-image:
+        radial-gradient(circle 5px at 8% 15%, rgba(255, 255, 255, .7) 0%, transparent 100%),
+        radial-gradient(circle 4px at 20% 60%, rgba(255, 230, 0, .8) 0%, transparent 100%),
+        radial-gradient(circle 6px at 35% 25%, rgba(0, 200, 255, .6) 0%, transparent 100%),
+        radial-gradient(circle 4px at 55% 80%, rgba(255, 110, 180, .7) 0%, transparent 100%),
+        radial-gradient(circle 5px at 72% 18%, rgba(0, 229, 160, .7) 0%, transparent 100%),
+        radial-gradient(circle 3px at 85% 55%, rgba(255, 255, 255, .6) 0%, transparent 100%),
+        radial-gradient(circle 5px at 92% 85%, rgba(255, 230, 0, .8) 0%, transparent 100%),
+        radial-gradient(circle 4px at 48% 45%, rgba(168, 85, 247, .5) 0%, transparent 100%);
+      animation: floatDots 6s ease-in-out infinite alternate;
+    }
+
+    @keyframes floatDots {
+      to {
+        transform: translateY(-12px)
+      }
+    }
+
+    /* Aurora blobs on landing */
+    #landing::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      z-index: 0;
+      background:
+        radial-gradient(circle 520px at 12% 25%, rgba(255,80,30,.28), transparent 70%),
+        radial-gradient(circle 420px at 82% 72%, rgba(255,215,0,.2), transparent 70%),
+        radial-gradient(circle 360px at 58% 12%, rgba(255,45,85,.22), transparent 70%),
+        radial-gradient(circle 300px at 30% 80%, rgba(255,140,0,.18), transparent 70%);
+      animation: auroraMove 16s ease-in-out infinite alternate;
+    }
+
+    @keyframes auroraMove {
+      from { transform: scale(1) translate(0, 0); }
+      to   { transform: scale(1.1) translate(25px, -18px); }
+    }
+
+    .landing-bg-glow {
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      width: 700px;
+      height: 700px;
+      background: radial-gradient(circle, rgba(255, 255, 255, 0.18) 0%, transparent 65%);
+      pointer-events: none;
+      z-index: 0;
+    }
+
+    .landing-content {
+      position: relative;
+      z-index: 1;
+      max-width: 640px
+    }
+
+    .logo-outer {
+      width: 160px;
+      height: 160px;
+      border-radius: 50%;
+      background: conic-gradient(var(--umc-red), var(--umc-gold), var(--umc-spark), var(--umc-gold), var(--umc-red));
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin: 0 auto 1.8rem;
+      animation: spin-slow 5s linear infinite, logoFloat 3.5s ease-in-out infinite;
+      box-shadow: 0 0 0 6px rgba(255,255,255,.35), 0 0 50px rgba(195,0,34,.55), 0 12px 40px rgba(0,0,0,.28);
+      filter: drop-shadow(0 0 18px rgba(255,140,0,.35));
+    }
+
+    .logo-inner {
+      width: 142px;
+      height: 142px;
+      border-radius: 50%;
+      background: #fff;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: inset 0 2px 8px rgba(0,0,0,.1);
+    }
+
+    .logo-inner img {
+      width: 128px;
+      height: 128px;
+      border-radius: 50%;
+      object-fit: cover;
+    }
+
+    @keyframes spin-slow {
+      from { transform: rotate(0deg); }
+      to { transform: rotate(360deg); }
+    }
+
+    @keyframes logoFloat {
+      0%, 100% { transform: translateY(0px); }
+      50% { transform: translateY(-12px); }
+    }
+
+    .landing-university {
+      font-size: .72rem;
+      font-weight: 700;
+      letter-spacing: .25em;
+      color: rgba(255, 255, 255, .9);
+      text-transform: uppercase;
+      margin-bottom: .5rem;
+      text-shadow: 0 2px 6px rgba(0, 0, 0, .2);
+    }
+
+    .landing-title {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: clamp(3.2rem, 9vw, 5.5rem);
+      line-height: 1;
+      letter-spacing: .06em;
+      color: #fff;
+      margin-bottom: .3rem;
+      text-shadow: 0 4px 24px rgba(0,0,0,.4), 0 2px 0 rgba(0,0,0,.3);
+    }
+
+    .landing-title span {
+      color: var(--umc-gold);
+      -webkit-text-stroke: 1px rgba(0, 0, 0, .1);
+    }
+
+    .landing-subtitle {
+      font-size: 1.1rem;
+      color: rgba(255,255,255,.97);
+      margin-bottom: .75rem;
+      line-height: 1.7;
+      text-shadow: 0 2px 8px rgba(0,0,0,.35);
+      font-weight: 500;
+    }
+
+    .brand-badge {
+      display: inline-block;
+      padding: .45rem 1rem;
+      margin-bottom: 1.5rem;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, .18);
+      color: #fff;
+      font-size: .78rem;
+      font-weight: 700;
+      letter-spacing: .12em;
+      border: 1px solid rgba(255, 255, 255, .35);
+      box-shadow: 0 4px 16px rgba(0, 0, 0, .1);
+      text-transform: uppercase;
+      backdrop-filter: blur(6px);
+    }
+
+    .stats-row {
+      display: flex;
+      justify-content: center;
+      gap: 1rem;
+      margin-bottom: 2.5rem;
+      flex-wrap: wrap;
+    }
+
+    .stat-pill {
+      background: rgba(255,255,255,.18);
+      border: 1.5px solid rgba(255,255,255,.5);
+      border-radius: 100px;
+      padding: .5rem 1.2rem;
+      font-size: .85rem;
+      font-weight: 700;
+      color: #fff;
+      backdrop-filter: blur(10px);
+      box-shadow: 0 4px 16px rgba(0,0,0,.12), inset 0 1px 0 rgba(255,255,255,.3);
+      transition: transform .18s, box-shadow .18s;
+    }
+
+    .stat-pill:hover {
+      transform: translateY(-3px) scale(1.04);
+      box-shadow: 0 8px 24px rgba(0,0,0,.18), inset 0 1px 0 rgba(255,255,255,.4);
+    }
+
+    .start-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: .75rem;
+      background: linear-gradient(180deg, #fff 0%, #ffecef 100%);
+      color: var(--umc-red);
+      border: none;
+      border-radius: 100px;
+      padding: 1.1rem 3rem;
+      font-size: 1.15rem;
+      font-weight: 800;
+      font-family: 'Poppins', sans-serif;
+      letter-spacing: .05em;
+      cursor: pointer;
+      box-shadow: 0 6px 0 rgba(120,0,16,.35), 0 12px 40px rgba(0,0,0,.2), 0 0 0 4px rgba(255,255,255,.32);
+      transition: all .18s cubic-bezier(.34,1.56,.64,1);
+      position: relative;
+      overflow: hidden;
+      text-transform: uppercase;
+    }
+
+    .start-btn::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(90deg, transparent 0%, rgba(255,255,255,.75) 50%, transparent 100%);
+      transform: translateX(-100%);
+      transition: transform .55s ease;
+    }
+
+    .start-btn:hover {
+      transform: scale(1.06) translateY(-4px);
+      box-shadow: 0 10px 0 rgba(120,0,16,.3), 0 20px 50px rgba(0,0,0,.22), 0 0 0 5px rgba(255,255,255,.4);
+    }
+
+    .start-btn:hover::after {
+      transform: translateX(100%);
+    }
+
+    .start-btn:active {
+      transform: scale(.97) translateY(1px);
+      box-shadow: 0 2px 0 rgba(120,0,16,.35), 0 6px 20px rgba(0,0,0,.18), 0 0 0 4px rgba(255,255,255,.3);
+    }
+
+    @keyframes shimmer {
+      to { transform: translateX(100%); }
+    }
+
+    .start-btn-icon {
+      font-size: 1.5rem;
+    }
+
+    .landing-hint {
+      margin-top: 1.2rem;
+      font-size: .88rem;
+      color: rgba(255,255,255,.95);
+      font-weight: 600;
+      background: rgba(255,255,255,.12);
+      padding: .55rem 1.4rem;
+      border-radius: 100px;
+      border: 1px solid rgba(255,255,255,.25);
+      backdrop-filter: blur(10px);
+      display: inline-block;
+      letter-spacing: .02em;
+    }
+
+    .deco-lines {
+      display: none;
+    }
+
+    /* ══════════════════════ QUIZ SCREEN ══════════════════════ */
+    #quiz {
+      background: var(--bg-quiz);
+      padding: 0;
+      position: relative;
+    }
+
+    #quiz::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      z-index: 0;
+      background: repeating-linear-gradient(
+        -45deg,
+        transparent 0px,
+        transparent 48px,
+        rgba(255,255,255,.025) 48px,
+        rgba(255,255,255,.025) 96px
+      );
+      animation: stripScroll 24s linear infinite;
+    }
+
+    @keyframes stripScroll {
+      from { background-position: 0 0; }
+      to   { background-position: 136px 136px; }
+    }
+
+    .quiz-header {
+      background: linear-gradient(135deg, rgba(195,0,34,.95) 0%, rgba(130,0,18,.98) 100%);
+      backdrop-filter: blur(12px);
+      border-bottom: 2px solid rgba(255,255,255,.2);
+      padding: 1rem 1.5rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      position: relative;
+      z-index: 1;
+      box-shadow: 0 4px 20px rgba(0,0,0,.2);
+    }
+
+    .quiz-header-left {
+      display: flex;
+      align-items: center;
+      gap: .75rem
+    }
+
+    .quiz-hdr-logo {
+      width: 48px;
+      height: 48px;
+      border-radius: 50%;
+      border: 3px solid #fff;
+      object-fit: cover;
+      box-shadow: 0 2px 10px rgba(0, 0, 0, .15);
+    }
+
+    .quiz-hdr-info {
+      line-height: 1.2
+    }
+
+    .quiz-hdr-univ {
+      font-size: .6rem;
+      font-weight: 700;
+      letter-spacing: .2em;
+      color: rgba(255, 255, 255, .85);
+      text-transform: uppercase
+    }
+
+    .quiz-hdr-title {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: 1.4rem;
+      letter-spacing: .05em;
+      color: #fff;
+      text-shadow: 0 2px 8px rgba(0,0,0,.3);
+    }
+
+    .badge-live {
+      display: flex;
+      align-items: center;
+      gap: .4rem;
+      background: rgba(195, 0, 34, .95);
+      border: none;
+      border-radius: 100px;
+      padding: .35rem .9rem;
+      font-size: .7rem;
+      font-weight: 700;
+      color: #fff;
+      box-shadow: 0 2px 10px rgba(195, 0, 34, .4);
+    }
+
+    .live-dot {
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: #fff;
+      animation: pulse-dot 1.2s infinite
+    }
+
+    @keyframes pulse-dot {
+
+      0%,
+      100% {
+        opacity: 1;
+        transform: scale(1)
+      }
+
+      50% {
+        opacity: .4;
+        transform: scale(.7)
+      }
+    }
+
+    .quiz-body {
+      flex: 1;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 2rem 1rem;
+      position: relative;
+      z-index: 1;
+    }
+
+    .quiz-card {
+      background: rgba(255,255,255,.98);
+      border: none;
+      border-radius: 24px;
+      padding: 2.2rem;
+      width: 100%;
+      max-width: 600px;
+      box-shadow: 0 24px 64px rgba(0,0,0,.22), 0 0 0 1px rgba(255,255,255,.55), inset 0 1px 0 rgba(255,255,255,1);
+      color: #1A0A2E;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .quiz-card::before {
+      content: '';
+      position: absolute;
+      top: 0; left: 0; right: 0;
+      height: 5px;
+      background: linear-gradient(90deg, var(--umc-red), var(--umc-spark), var(--umc-gold));
+    }
+
+    .q-category {
+      display: inline-block;
+      background: linear-gradient(135deg, var(--umc-red), var(--umc-spark));
+      color: #fff;
+      border-radius: 100px;
+      padding: .28rem .95rem;
+      font-size: .7rem;
+      font-weight: 700;
+      letter-spacing: .1em;
+      text-transform: uppercase;
+      margin-bottom: 1rem;
+      box-shadow: 0 2px 10px rgba(195, 0, 34, .3);
+    }
+
+    .q-number {
+      font-size: .75rem;
+      font-weight: 600;
+      color: #8B6FA0;
+      margin-bottom: .5rem;
+      letter-spacing: .05em;
+    }
+
+    .q-text {
+      font-size: 1.1rem;
+      font-weight: 700;
+      line-height: 1.6;
+      color: #1A0A2E;
+      margin-bottom: 1.5rem;
+      white-space: pre-line;
+    }
+
+    .q-options {
+      display: flex;
+      flex-direction: column;
+      gap: .65rem
+    }
+
+    .q-opt {
+      background: #FAFAFA;
+      border: 2px solid #EEE;
+      border-radius: 14px;
+      padding: .85rem 1.1rem;
+      font-size: .95rem;
+      font-weight: 600;
+      color: #3D1F4E;
+      cursor: pointer;
+      text-align: left;
+      transition: all .18s cubic-bezier(.34,1.56,.64,1);
+      display: flex;
+      align-items: center;
+      gap: .75rem;
+      font-family: 'Poppins', sans-serif;
+    }
+
+    .q-opt-letter {
+      width: 30px;
+      height: 30px;
+      border-radius: 50%;
+      flex-shrink: 0;
+      background: #FFE8EC;
+      border: none;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: .8rem;
+      font-weight: 800;
+      color: var(--umc-red);
+      transition: all .18s;
+    }
+
+    .q-opt:hover {
+      border-color: var(--umc-red);
+      background: #FFF5F7;
+      transform: translateX(6px);
+      box-shadow: -4px 0 0 var(--umc-red), 0 4px 16px rgba(195,0,34,.1);
+    }
+
+    .q-opt:hover .q-opt-letter {
+      background: var(--umc-red);
+      color: #fff;
+    }
+
+    .q-opt.correct {
+      border-color: #00C48C;
+      background: #E6FFF6;
+      color: #006644;
+      pointer-events: none;
+    }
+
+    .q-opt.correct .q-opt-letter {
+      background: #00C48C;
+      color: #fff;
+    }
+
+    .q-opt.wrong {
+      border-color: #FF2D55;
+      background: #FFF0F3;
+      color: #B31535;
+      pointer-events: none;
+    }
+
+    .q-opt.wrong .q-opt-letter {
+      background: #FF2D55;
+      color: #fff;
+    }
+
+    .q-opt.disabled {
+      pointer-events: none;
+      opacity: .4
+    }
+
+    .q-input-wrap {
+      display: flex;
+      gap: .75rem;
+      margin-top: .5rem;
+    }
+
+    .q-input {
+      flex: 1;
+      background: #F8F0FF;
+      border: 2.5px solid #E8D5FF;
+      border-radius: 14px;
+      padding: .85rem 1.1rem;
+      font-size: .95rem;
+      color: #1A0A2E;
+      font-family: 'Poppins', sans-serif;
+      outline: none;
+      transition: border-color .18s;
+      font-weight: 600;
+    }
+
+    .q-input:focus {
+      border-color: #A855F7;
+      background: #EDE0FF;
+    }
+
+    .q-input.correct {
+      border-color: #00C48C;
+      background: #E6FFF6;
+    }
+
+    .q-input.wrong {
+      border-color: #FF2D55;
+      background: #FFF0F3;
+    }
+
+    .q-submit {
+      background: linear-gradient(135deg, #A855F7, #6D28D9);
+      color: #fff;
+      border: none;
+      border-radius: 14px;
+      padding: 0 1.3rem;
+      font-size: .9rem;
+      font-weight: 700;
+      font-family: 'Poppins', sans-serif;
+      cursor: pointer;
+      transition: all .18s;
+      white-space: nowrap;
+      box-shadow: 0 4px 15px rgba(109, 40, 217, .3);
+    }
+
+    .q-submit:hover {
+      transform: scale(1.04);
+      box-shadow: 0 6px 20px rgba(109, 40, 217, .4);
+    }
+
+    .quiz-feedback {
+      margin-top: 1.25rem;
+      padding: 1rem;
+      border-radius: 14px;
+      font-weight: 700;
+      font-size: .95rem;
+      text-align: center;
+      display: none;
+    }
+
+    .quiz-feedback.show {
+      display: block
+    }
+
+    .quiz-feedback.correct {
+      background: #E6FFF6;
+      color: #006644;
+      border: 2px solid #00C48C;
+    }
+
+    .quiz-feedback.wrong {
+      background: #FFF0F3;
+      color: #B31535;
+      border: 2px solid #FF2D55;
+    }
+
+    .quiz-next-btn {
+      display: none;
+      width: 100%;
+      margin-top: 1rem;
+      background: linear-gradient(135deg, var(--umc-red), var(--umc-gold));
+      color: #fff;
+      border: none;
+      border-radius: 14px;
+      padding: 1rem;
+      font-size: 1rem;
+      font-weight: 800;
+      font-family: 'Poppins', sans-serif;
+      cursor: pointer;
+      letter-spacing: .04em;
+      transition: all .2s;
+      box-shadow: 0 6px 20px rgba(195, 0, 34, .35);
+    }
+
+    .quiz-next-btn.show {
+      display: block
+    }
+
+    .quiz-next-btn:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 10px 28px rgba(255, 45, 85, .45);
+    }
+
+    .quiz-skip-row {
+      text-align: center;
+      margin-top: 1.25rem;
+    }
+
+    .quiz-skip-btn {
+      background: transparent;
+      border: none;
+      color: #B8A0CC;
+      font-size: .8rem;
+      font-family: 'Poppins', sans-serif;
+      cursor: pointer;
+      text-decoration: underline;
+      text-underline-offset: 3px;
+      transition: color .18s;
+      font-weight: 500;
+    }
+
+    .quiz-skip-btn:hover {
+      color: #8B6FA0;
+    }
+
+    /* ══════════════════════ SPIN WHEEL ══════════════════════ */
+    #wheel {
+      background: linear-gradient(135deg, #6E0715 0%, #C30022 35%, #FF6A00 65%, #FFD700 100%);
+      background-size: 250% 250%;
+      animation: bgFlow 10s ease infinite;
+      align-items: center;
+      justify-content: center;
+      padding: 1rem;
+      position: relative;
+    }
+
+    #wheel::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      z-index: 0;
+      background:
+        radial-gradient(circle 450px at 20% 80%, rgba(255,45,85,.2), transparent 65%),
+        radial-gradient(circle 380px at 80% 20%, rgba(255,215,0,.18), transparent 65%);
+      animation: auroraMove 12s ease-in-out infinite alternate-reverse;
+    }
+
+    .wheel-screen-inner {
+      position: relative;
+      z-index: 1;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      width: 100%;
+      max-width: 520px;
+      text-align: center;
+    }
+
+    .wheel-hdr {
+      margin-bottom: .5rem;
+    }
+
+    .wheel-hdr-univ {
+      font-size: .65rem;
+      font-weight: 700;
+      letter-spacing: .2em;
+      color: rgba(255, 255, 255, .9);
+      text-transform: uppercase
+    }
+
+    .wheel-hdr-title {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: 3.2rem;
+      color: #fff;
+      letter-spacing: .05em;
+      line-height: 1;
+      text-shadow: 0 4px 20px rgba(0,0,0,.4), 0 2px 0 rgba(0,0,0,.25);
+    }
+
+    .wheel-hdr-title span {
+      color: var(--umc-red);
+    }
+
+    .wheel-tagline {
+      font-size: .92rem;
+      color: rgba(255,255,255,.92);
+      margin-bottom: 1.5rem;
+      font-weight: 600;
+      text-shadow: 0 1px 6px rgba(0,0,0,.3);
+    }
+
+    .wheel-wrap {
+      position: relative;
+      width: 340px;
+      height: 340px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin-bottom: 1.5rem;
+    }
+
+    .wheel-ring {
+      position: absolute;
+      inset: -12px;
+      border-radius: 50%;
+      background: conic-gradient(var(--umc-red), var(--umc-gold), var(--umc-red), var(--umc-spark), var(--umc-red));
+      animation: spin-slow 4s linear infinite;
+      box-shadow: 0 0 0 4px rgba(255, 255, 255, .4), 0 8px 40px rgba(0, 0, 0, .15);
+    }
+
+    .wheel-ring-inner {
+      position: absolute;
+      inset: -6px;
+      border-radius: 50%;
+      background: rgba(255, 255, 255, .15);
+      backdrop-filter: blur(2px);
+    }
+
+    #wheelCanvas {
+      position: relative;
+      z-index: 1;
+      border-radius: 50%;
+      width: 320px;
+      height: 320px;
+    }
+
+    .wheel-pointer {
+      position: absolute;
+      top: -20px;
+      left: 50%;
+      transform: translateX(-50%);
+      z-index: 10;
+      width: 0;
+      height: 0;
+      border-left: 16px solid transparent;
+      border-right: 16px solid transparent;
+      border-top: 34px solid #FF2D55;
+      filter: drop-shadow(0 4px 8px rgba(255, 45, 85, .5));
+    }
+
+    .spin-center-btn {
+      position: absolute;
+      z-index: 10;
+      width: 84px;
+      height: 84px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, #fff, #fef0f2);
+      border: 4px solid var(--umc-red);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      box-shadow: 0 4px 20px rgba(195, 0, 34, .4), 0 0 0 4px rgba(255, 255, 255, .5);
+      transition: all .2s;
+      font-family: 'Poppins', sans-serif;
+    }
+
+    .spin-center-btn:hover {
+      transform: scale(1.1);
+      box-shadow: 0 8px 30px rgba(255, 45, 85, .5), 0 0 0 4px rgba(255, 255, 255, .6);
+    }
+
+    .spin-center-btn:disabled {
+      opacity: .6;
+      cursor: not-allowed;
+      transform: none
+    }
+
+    .spin-center-logo {
+      width: 40px;
+      height: 40px;
+      border-radius: 50%;
+      object-fit: cover
+    }
+
+    .spin-center-label {
+      font-size: .5rem;
+      font-weight: 900;
+      letter-spacing: .1em;
+      color: #FF2D55;
+      margin-top: 2px;
+    }
+
+    .spin-status-text {
+      font-size: .95rem;
+      color: rgba(0, 0, 0, .7);
+      min-height: 1.4rem;
+      margin-bottom: 1rem;
+      font-weight: 600;
+    }
+
+    .spin-alt-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: .6rem;
+      background: linear-gradient(135deg, var(--umc-red), var(--umc-gold));
+      color: #fff;
+      border: none;
+      border-radius: 100px;
+      padding: 1rem 2.4rem;
+      font-size: 1rem;
+      font-weight: 800;
+      font-family: 'Poppins', sans-serif;
+      letter-spacing: .04em;
+      cursor: pointer;
+      box-shadow: 0 6px 25px rgba(195, 0, 34, .4);
+      transition: all .2s;
+    }
+
+    .spin-alt-btn:hover {
+      transform: scale(1.05) translateY(-2px);
+      box-shadow: 0 10px 35px rgba(255, 45, 85, .5);
+    }
+
+    .spin-alt-btn:disabled {
+      opacity: .5;
+      cursor: not-allowed;
+      transform: none
+    }
+
+    /* ══════════════════════ WIN MODAL ══════════════════════ */
+    .modal-overlay {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: rgba(20, 0, 40, .75);
+      backdrop-filter: blur(8px);
+      z-index: 1000;
+      align-items: center;
+      justify-content: center;
+      padding: 1rem;
+    }
+
+    .modal-overlay.active {
+      display: flex
+    }
+
+    .modal-box {
+      background: linear-gradient(160deg, #fff 0%, #fff8fa 60%, #FFF0FA 100%);
+      border: none;
+      border-radius: 28px;
+      padding: 2.4rem;
+      max-width: 440px;
+      width: 100%;
+      text-align: center;
+      position: relative;
+      overflow: hidden;
+      box-shadow: 0 30px 90px rgba(0,0,0,.38), 0 0 0 3px rgba(255,45,85,.45), inset 0 1px 0 rgba(255,255,255,1);
+      color: #1A0A2E;
+      animation: modalPop .5s cubic-bezier(.34,1.56,.64,1) both;
+    }
+
+    @keyframes modalPop {
+      from { transform: scale(.65) translateY(40px); opacity: 0; }
+      to   { transform: scale(1)   translateY(0);    opacity: 1; }
+    }
+
+    .modal-glow {
+      position: absolute;
+      top: -20px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 260px;
+      height: 200px;
+      background: radial-gradient(circle, rgba(255, 45, 85, .18), transparent 70%);
+      pointer-events: none;
+    }
+
+    .modal-logo {
+      width: 62px;
+      height: 62px;
+      border-radius: 50%;
+      border: 3px solid #FF2D55;
+      margin-bottom: .75rem;
+      box-shadow: 0 4px 16px rgba(255, 45, 85, .25);
+    }
+
+    .modal-eyebrow {
+      font-size: .72rem;
+      font-weight: 700;
+      letter-spacing: .2em;
+      color: #FF2D55;
+      text-transform: uppercase;
+      margin-bottom: .5rem;
+    }
+
+    .modal-icon {
+      font-size: 4rem;
+      margin-bottom: .5rem;
+      line-height: 1;
+      animation: pop-in .5s cubic-bezier(.34, 1.56, .64, 1)
+    }
+
+    @keyframes pop-in {
+      from {
+        transform: scale(.3);
+        opacity: 0
+      }
+
+      to {
+        transform: scale(1);
+        opacity: 1
+      }
+    }
+
+    .modal-prize-name {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: 2.4rem;
+      letter-spacing: .05em;
+      color: #1A0A2E;
+      margin-bottom: .5rem;
+    }
+
+    .modal-msg {
+      color: #5C3A7A;
+      font-size: .92rem;
+      margin-bottom: 1.5rem;
+      font-weight: 500;
+    }
+
+    .modal-rarity {
+      display: inline-block;
+      padding: .35rem 1.1rem;
+      border-radius: 100px;
+      font-size: .75rem;
+      font-weight: 700;
+      margin-bottom: 1.5rem;
+      letter-spacing: .1em;
+    }
+
+    .modal-rarity.rare {
+      background: linear-gradient(135deg, #FFD700, #FF8C00);
+      color: #fff;
+      box-shadow: 0 4px 16px rgba(255, 140, 0, .35);
+    }
+
+    .modal-rarity.uncommon {
+      background: linear-gradient(135deg, #00C8FF, #A855F7);
+      color: #fff;
+      box-shadow: 0 4px 16px rgba(168, 85, 247, .3);
+    }
+
+    .modal-rarity.common {
+      background: linear-gradient(135deg, #00E5A0, #00C8FF);
+      color: #1A0A2E;
+      box-shadow: 0 4px 16px rgba(0, 229, 160, .3);
+    }
+
+    .modal-close-btn {
+      display: block;
+      width: 100%;
+      background: linear-gradient(135deg, #FF2D55, #FF8C00);
+      color: #fff;
+      border: none;
+      border-radius: 14px;
+      padding: 1rem;
+      font-size: 1rem;
+      font-weight: 800;
+      font-family: 'Poppins', sans-serif;
+      letter-spacing: .04em;
+      cursor: pointer;
+      transition: all .2s;
+      box-shadow: 0 6px 20px rgba(255, 45, 85, .35);
+    }
+
+    .modal-close-btn:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 10px 28px rgba(255, 45, 85, .45);
+    }
+
+    .confetti-piece {
+      position: absolute;
+      width: 8px;
+      height: 8px;
+      border-radius: 2px;
+      animation: confetti-fall 1.5s ease-out forwards;
+      pointer-events: none;
+    }
+
+    @keyframes confetti-fall {
+      0% {
+        transform: translate(0, 0) rotate(0deg);
+        opacity: 1
+      }
+
+      100% {
+        transform: translate(var(--tx), var(--ty)) rotate(720deg);
+        opacity: 0
+      }
+    }
+
+    .screen {
+      animation: screenIn .45s cubic-bezier(.34,1.56,.64,1) both;
+    }
+
+    @keyframes screenIn {
+      from { opacity: 0; transform: translateY(20px) scale(.97); }
+      to   { opacity: 1; transform: translateY(0)    scale(1);   }
+    }
+
+    /* ── Icon Animations ── */
+    .ic-bounce {
+      display: inline-block;
+      animation: icBounce 2s ease-in-out infinite;
+    }
+    @keyframes icBounce {
+      0%, 100% { transform: translateY(0); }
+      50%       { transform: translateY(-5px); }
+    }
+    .ic-spin {
+      display: inline-block;
+      animation: icSpin 4s linear infinite;
+    }
+    @keyframes icSpin {
+      to { transform: rotate(360deg); }
+    }
+    .ic-pulse {
+      display: inline-block;
+      animation: icPulse 1.8s ease-in-out infinite;
+    }
+    @keyframes icPulse {
+      0%, 100% { transform: scale(1);    opacity: 1; }
+      50%       { transform: scale(1.25); opacity: .8; }
+    }
+    .ic-shake {
+      display: inline-block;
+      animation: icShake 3s ease-in-out infinite;
+    }
+    @keyframes icShake {
+      0%, 90%, 100% { transform: rotate(0deg); }
+      92%  { transform: rotate(-12deg); }
+      96%  { transform: rotate(14deg); }
+      98%  { transform: rotate(-10deg); }
+    }
+    /* FA icon sizing in pills */
+    .stat-pill i { font-size: .9rem; }
+    /* Start btn icon */
+    .start-btn-icon i { font-size: 1.4rem; }
+    /* Glow effect on modal icon */
+    .modal-icon { filter: drop-shadow(0 0 12px rgba(255,215,0,.6)); }
+  </style>
+</head>
+
+<body>
+  <canvas id="particles"></canvas>
+
+  <!-- ═══════════════════ SCREEN 1: LANDING ═══════════════════ -->
+  <div class="screen active" id="landing">
+    <div class="deco-lines"></div>
+    <div class="landing-bg-glow"></div>
+    <div class="landing-content">
+      <div class="logo-outer">
+        <div class="logo-inner">
+          <img src="logo_umc.png" alt="Logo UMC" />
+        </div>
+      </div>
+      <p class="landing-university">Universitas Muhammadiyah Cirebon</p>
+      <h1 class="landing-title">KENAL <span>UMC</span><br>MENANG HADIAH!</h1>
+      <p class="landing-subtitle">Jawab 1 soal tentang UMC dengan benar,<br>lalu putar roda hadiah — hadiah tersembunyi
+        menantimu! 🎓🎡</p>
+      <div class="brand-badge">Universitas Muhammadiyah Cirebon</div>
+      <div class="stats-row">
+        <div class="stat-pill"><i class="fas fa-book-open ic-bounce"></i> 75 Soal</div>
+        <div class="stat-pill"><i class="fas fa-gift ic-shake"></i> 6 Hadiah</div>
+        <div class="stat-pill"><i class="fas fa-trophy ic-bounce"></i> Edisi Spesial</div>
+        <div class="stat-pill"><i class="fas fa-bolt ic-pulse"></i> Jawab &amp; Menang</div>
+      </div>
+      <button class="start-btn" onclick="goToQuiz()" id="btnMulai">
+        <span class="start-btn-icon"><i class="fas fa-graduation-cap ic-bounce"></i></span>
+        MULAI SEKARANG!
+        <i class="fas fa-arrow-right" style="font-size:.9rem;margin-left:.2rem"></i>
+      </button>
+      <p class="landing-hint"><i class="fas fa-check-circle" style="color:#FFD700;margin-right:.35rem"></i>Jawab benar &rarr; Putar roda &rarr; Hadiah terungkap!</p>
+    </div>
+  </div>
+
+  <!-- ═══════════════════ SCREEN 2: QUIZ ═══════════════════ -->
+  <div class="screen" id="quiz">
+    <header class="quiz-header">
+      <div class="quiz-header-left">
+        <img src="logo_umc.png" alt="UMC" class="quiz-hdr-logo" />
+        <div class="quiz-hdr-info">
+          <div class="quiz-hdr-univ">Universitas Muhammadiyah Cirebon</div>
+          <div class="quiz-hdr-title">Kenal UMC Lebih Dekat</div>
+        </div>
+      </div>
+      <div class="badge-live"><span class="live-dot"></span><i class="fas fa-signal" style="font-size:.65rem"></i>&nbsp;LIVE QUIZ</div>
+    </header>
+    <div class="quiz-body">
+      <div class="quiz-card">
+        <div class="q-category" id="qCategory"><i class="fas fa-star ic-pulse" style="font-size:.7rem"></i> Umum</div>
+        <div class="q-number" id="qNumber">Soal 1 dari 75</div>
+        <h2 class="q-text" id="qText">Loading...</h2>
+        <div class="q-options" id="qOptions"></div>
+        <div class="q-input-wrap" id="qInputWrap" style="display:none">
+          <input type="text" class="q-input" id="qInput" placeholder="Ketik jawabanmu..." autocomplete="off" />
+          <button class="q-submit" id="qSubmit" onclick="checkFillAnswer()">JAWAB!</button>
+        </div>
+        <div class="quiz-feedback" id="quizFeedback"></div>
+        <button class="quiz-next-btn" id="quizNextBtn"><i class="fas fa-dharmachakra ic-spin" style="margin-right:.5rem"></i>PUTAR RODA HADIAH!</button>
+        <div class="quiz-skip-row">
+          <button class="quiz-skip-btn" onclick="skipQuestion()"><i class="fas fa-forward" style="font-size:.75rem"></i> Lewati soal ini</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ═══════════════════ SCREEN 3: SPIN WHEEL ═══════════════════ -->
+  <div class="screen" id="wheel">
+    <div class="landing-bg-glow"></div>
+    <div class="wheel-screen-inner">
+      <div class="wheel-hdr">
+        <div class="wheel-hdr-univ">Universitas Muhammadiyah Cirebon</div>
+        <div class="wheel-hdr-title">PUTAR RODA HADIAH!</div>
+      </div>
+      <p class="wheel-tagline"><i class="fas fa-eye-slash ic-pulse" style="margin-right:.4rem"></i>Semua segmen tersembunyi &mdash; Putar dan ungkap hadiahmu! <i class="fas fa-gift ic-bounce"></i></p>
+      <div class="wheel-wrap">
+        <div class="wheel-ring">
+          <div class="wheel-ring-inner"></div>
+        </div>
+        <div class="wheel-pointer"></div>
+        <canvas id="wheelCanvas" width="320" height="320"></canvas>
+        <button class="spin-center-btn" id="spinCenterBtn" onclick="spinWheel()">
+          <img src="logo_umc.png" alt="" class="spin-center-logo" />
+          <span class="spin-center-label"><i class="fas fa-play" style="font-size:.45rem"></i> PUTAR!</span>
+        </button>
+      </div>
+      <p class="spin-status-text" id="spinStatus">Tekan tombol untuk memutar roda! 🎉</p>
+      <button class="spin-alt-btn" id="spinAltBtn" onclick="spinWheel()"><i class="fas fa-dharmachakra ic-spin" style="margin-right:.5rem"></i>PUTAR RODA UMC!</button>
+    </div>
+  </div>
+
+  <!-- WIN MODAL -->
+  <div class="modal-overlay" id="winModal">
+    <div class="modal-box" id="modalBox">
+      <div class="modal-glow"></div>
+      <img src="logo_umc.png" alt="UMC" class="modal-logo" />
+      <p class="modal-eyebrow"><i class="fas fa-star ic-pulse" style="margin-right:.3rem;color:#FF2D55"></i>SELAMAT! KAMU MENDAPATKAN</p>
+      <div class="modal-icon" id="modalIcon">🎁</div>
+      <h2 class="modal-prize-name" id="modalPrizeName">—</h2>
+      <p class="modal-msg" id="modalMsg">—</p>
+      <div class="modal-rarity" id="modalRarity"></div>
+      <button class="modal-close-btn" onclick="backToLanding()"><i class="fas fa-redo" style="margin-right:.5rem"></i>MAIN LAGI!</button>
+    </div>
+  </div>
+
+  <script>
+    /* ════════════════════════════════════════════════════════
+       QUIZ DATA — 75 Soal 5 Section Kenal UMC Lebih Dekat
+    ════════════════════════════════════════════════════════ */
+    const QUIZ_DATA = [
+      // ── SECTION 1: FAKULTAS & PRODI UMC ──
+      { cat: "🎓 Fakultas & Prodi", q: "Apa kepanjangan dari UMC?", type: "mc", opts: ["Universitas Muhammadiyah Cirebon", "Universitas Merdeka Cirebon", "Universitas Muhammadiyah Cilacap", "Universitas Maju Cirebon"], ans: 0 },
+      { cat: "🎓 Fakultas & Prodi", q: "Jika suka coding dan teknologi, prodi apa di UMC yang cocok?", type: "mc", opts: ["Manajemen", "Teknik Informatika", "Ilmu Komunikasi", "Akuntansi"], ans: 1 },
+      { cat: "🎓 Fakultas & Prodi", q: "Teknik Informatika termasuk fakultas apa?", type: "mc", opts: ["Fakultas Teknik", "FKIP", "Fakultas Hukum", "FISIP"], ans: 0 },
+      { cat: "🎓 Fakultas & Prodi", q: "Sebutkan salah satu fakultas di UMC!", type: "mc", opts: ["Fakultas Teknik", "Fakultas Seni Rupa", "Fakultas Kedokteran Umum", "Fakultas Peternakan"], ans: 0 },
+      { cat: "🎓 Fakultas & Prodi", q: "Prodi yang berkaitan dengan guru ada di fakultas apa?", type: "mc", opts: ["Fakultas Teknik", "Fakultas Hukum", "Fakultas Keguruan dan Ilmu Pendidikan (FKIP)", "Fakultas Agama Islam"], ans: 2 },
+      { cat: "🎓 Fakultas & Prodi", q: "Kalau ingin belajar tentang bisnis dan usaha, jurusan apa yang cocok?", type: "mc", opts: ["Teknik Informatika", "Ilmu Keperawatan", "Manajemen", "Ilmu Hukum"], ans: 2 },
+      { cat: "🎓 Fakultas & Prodi", q: "Prodi Ilmu Hukum ada di fakultas apa?", type: "mc", opts: ["Fakultas Hukum", "FISIP", "FKIP", "Fakultas Ekonomi dan Bisnis"], ans: 0 },
+      { cat: "🎓 Fakultas & Prodi", q: "Sebutkan salah satu prodi kesehatan di UMC!", type: "mc", opts: ["Teknik Industri", "Ilmu Keperawatan", "Manajemen", "Ilmu Komunikasi"], ans: 1 },
+      { cat: "🎓 Fakultas & Prodi", q: "(Fun) Kalau kamu suka ngomong depan banyak orang, kira-kira cocok masuk prodi apa? 🎤", type: "mc", opts: ["Akuntansi", "Gizi", "Ilmu Komunikasi", "Teknik Informatika"], ans: 2 },
+      { cat: "🎓 Fakultas & Prodi", q: "Ada fakultas yang mempelajari agama di UMC, namanya apa?", type: "mc", opts: ["FKIP", "Fakultas Agama Islam", "Fakultas Hukum", "FISIP"], ans: 1 },
+      { cat: "🎓 Fakultas & Prodi", q: "Prodi Teknik Industri ada di fakultas apa?", type: "mc", opts: ["Fakultas Ekonomi dan Bisnis", "Fakultas Teknik", "FISIP", "Fakultas Ilmu Kesehatan"], ans: 1 },
+      { cat: "🎓 Fakultas & Prodi", q: "(Challenge) Sebutkan minimal 3 program studi di UMC!", type: "free", hint: "Tulis minimal 3 prodi, pisahkan dengan koma..." },
+      { cat: "🎓 Fakultas & Prodi", q: "(Fun) Kalau kamu suka menghitung uang, kira-kira cocok masuk jurusan apa? 😆", type: "mc", opts: ["Akuntansi", "Ilmu Keperawatan", "Teknik Informatika", "Ilmu Komunikasi"], ans: 0 },
+      { cat: "🎓 Fakultas & Prodi", q: "Benar atau Salah: Teknik Informatika belajar membuat aplikasi?", type: "mc", opts: ["Benar", "Salah"], ans: 0 },
+      { cat: "🎓 Fakultas & Prodi", q: "Sebutkan satu jurusan impian kamu di UMC! 🌟", type: "free", hint: "Tulis jurusan impianmu..." },
+
+      // ── SECTION 2: FASILITAS & KAMPUS UMC ──
+      { cat: "🏫 Fasilitas & Kampus", q: "Sebutkan salah satu fasilitas di UMC!", type: "mc", opts: ["Lab Komputer", "Kolam Renang Olimpik", "Stadion Besar", "Planetarium"], ans: 0 },
+      { cat: "🏫 Fasilitas & Kampus", q: "Tempat membaca buku di kampus disebut apa?", type: "mc", opts: ["Kantin", "Perpustakaan", "Lab Komputer", "Aula"], ans: 1 },
+      { cat: "🏫 Fasilitas & Kampus", q: "Tempat praktik komputer mahasiswa disebut apa?", type: "mc", opts: ["Perpustakaan", "Gym Center", "Lab Komputer", "Mini Bank"], ans: 2 },
+      { cat: "🏫 Fasilitas & Kampus", q: "Benar atau Salah: UMC memiliki lapangan Mini Soccer?", type: "mc", opts: ["Benar", "Salah"], ans: 0 },
+      { cat: "🏫 Fasilitas & Kampus", q: "Tempat olahraga di UMC namanya apa?", type: "mc", opts: ["Mini Soccer", "Gym Center", "Convention Hall", "Microteaching"], ans: 1 },
+      { cat: "🏫 Fasilitas & Kampus", q: "Sebutkan salah satu fasilitas penunjang mahasiswa di UMC!", type: "mc", opts: ["Klinik", "Bioskop", "Water Park", "Taman Safari"], ans: 0 },
+      { cat: "🏫 Fasilitas & Kampus", q: "(Fun) Kalau ngantuk di kampus, enaknya belajar di mana? 😆", type: "mc", opts: ["Parkiran", "Perpustakaan", "Atap Gedung", "Pos Satpam"], ans: 1 },
+      { cat: "🏫 Fasilitas & Kampus", q: "UMC punya fasilitas praktik perbankan mini, namanya apa?", type: "mc", opts: ["Mini Market", "Mini Bank", "Koperasi", "ATM Corner"], ans: 1 },
+      { cat: "🏫 Fasilitas & Kampus", q: "Benar atau Salah: UMC memiliki Convention Hall?", type: "mc", opts: ["Benar", "Salah"], ans: 0 },
+      { cat: "🏫 Fasilitas & Kampus", q: "Fasilitas untuk praktik mengajar mahasiswa FKIP disebut apa?", type: "mc", opts: ["Lab Komputer", "Microteaching", "Convention Hall", "Mini Bank"], ans: 1 },
+      { cat: "🏫 Fasilitas & Kampus", q: "(Challenge) Sebutkan 3 fasilitas yang ada di UMC!", type: "free", hint: "Sebutkan minimal 3 fasilitas, pisahkan dengan koma..." },
+      { cat: "🏫 Fasilitas & Kampus", q: "(Fun) Kalau mau main bola habis kelas, fasilitas apa yang bisa dipakai? ⚽", type: "mc", opts: ["Lab Komputer", "Perpustakaan", "Mini Soccer", "Mini Bank"], ans: 2 },
+      { cat: "🏫 Fasilitas & Kampus", q: "Apakah UMC memiliki laboratorium?", type: "mc", opts: ["Ya, ada banyak", "Tidak ada"], ans: 0 },
+      { cat: "🏫 Fasilitas & Kampus", q: "Sebutkan salah satu fasilitas kesehatan di UMC!", type: "mc", opts: ["Klinik UMC", "Apotek Mandiri", "Puskesmas Umum", "Toko Obat"], ans: 0 },
+      { cat: "🏫 Fasilitas & Kampus", q: "(Lucu) Kalau WiFi kencang dan tugas numpuk, kamu pilih:\na. Rebahan\nb. Kerjain tugas\nc. Scroll TikTok 😆", type: "free", hint: "Pilih a, b, atau c, bebas jawab..." },
+
+      // ── SECTION 3: KEHIDUPAN MAHASISWA UMC ──
+      { cat: "👨‍🎓 Kehidupan Mahasiswa", q: "Apa nama organisasi mahasiswa di tingkat program studi/jurusan?", type: "mc", opts: ["BEM", "Himpunan Mahasiswa (HIMA)", "DPM", "UKM"], ans: 1 },
+      { cat: "👨‍🎓 Kehidupan Mahasiswa", q: "Sebutkan salah satu UKM di UMC!", type: "free", hint: "Sebutkan salah satu UKM yang kamu tahu..." },
+      { cat: "👨‍🎓 Kehidupan Mahasiswa", q: "Apa kepanjangan UKM di kampus?", type: "mc", opts: ["Unit Kegiatan Mahasiswa", "Unit Kerjasama Mahasiswa", "Usaha Kecil Menengah", "Unit Kompetensi Mahasiswa"], ans: 0 },
+      { cat: "👨‍🎓 Kehidupan Mahasiswa", q: "Selain kuliah, mahasiswa UMC bisa ikut apa?", type: "mc", opts: ["Hanya belajar saja", "Organisasi / UKM / Kompetisi", "Tidak ada kegiatan lain", "Jualan saja"], ans: 1 },
+      { cat: "👨‍🎓 Kehidupan Mahasiswa", q: "(Fun) Kalau kamu aktif banget di kampus, biasanya disebut mahasiswa apa? 😆", type: "mc", opts: ["Mahasiswa kupu-kupu", "Mahasiswa aktif / Anak organisasi", "Mahasiswa rebahan", "Mahasiswa gaib"], ans: 1 },
+      { cat: "👨‍🎓 Kehidupan Mahasiswa", q: "Benar atau Salah: Mahasiswa UMC bisa ikut organisasi kampus?", type: "mc", opts: ["Benar", "Salah"], ans: 0 },
+      { cat: "👨‍🎓 Kehidupan Mahasiswa", q: "Kegiatan mahasiswa yang bertujuan melatih kepemimpinan biasanya melalui apa?", type: "mc", opts: ["Organisasi / Kepanitiaan", "Rebahan seharian", "Main game terus", "Tidur 12 jam"], ans: 0 },
+      { cat: "👨‍🎓 Kehidupan Mahasiswa", q: "Sebutkan manfaat ikut organisasi kampus!", type: "mc", opts: ["Menambah relasi, pengalaman, leadership", "Menambah hutang", "Mengurangi IPK", "Tidak ada manfaat"], ans: 0 },
+      { cat: "👨‍🎓 Kehidupan Mahasiswa", q: "(Challenge) Sebutkan minimal 2 manfaat ikut UKM!", type: "free", hint: "Sebutkan minimal 2 manfaat..." },
+      { cat: "👨‍🎓 Kehidupan Mahasiswa", q: "(Fun) Kalau kuliah sambil aktif organisasi, super power yang dibutuhkan apa? 😆", type: "mc", opts: ["Kekuatan hulk", "Manajemen waktu", "Teleportasi", "Tidur 2 jam cukup"], ans: 1 },
+      { cat: "👨‍🎓 Kehidupan Mahasiswa", q: "Apa tujuan mahasiswa mengikuti seminar kampus?", type: "mc", opts: ["Cari makan gratis", "Menambah ilmu dan pengalaman", "Tidur di ruangan ber-AC", "Selfie bareng pembicara"], ans: 1 },
+      { cat: "👨‍🎓 Kehidupan Mahasiswa", q: "Mahasiswa UMC bisa mengembangkan soft skill melalui apa?", type: "mc", opts: ["UKM / Seminar / Organisasi", "Rebahan seharian", "Main game 24 jam", "Scroll medsos"], ans: 0 },
+      { cat: "👨‍🎓 Kehidupan Mahasiswa", q: "(Lucu) Kalau tugas numpuk dan deadline mepet, biasanya mahasiswa bilang apa? 😆", type: "free", hint: "Bebas jawab..." },
+      { cat: "👨‍🎓 Kehidupan Mahasiswa", q: "Benar atau Salah: Kuliah hanya belajar di kelas saja?", type: "mc", opts: ["Benar", "Salah"], ans: 1 },
+      { cat: "👨‍🎓 Kehidupan Mahasiswa", q: "Kalau kamu masuk UMC, organisasi apa yang ingin kamu ikuti? 🌟", type: "free", hint: "Tulis organisasi impianmu..." },
+
+      // ── SECTION 4: PMB & BEASISWA UMC ──
+      { cat: "📝 PMB & Beasiswa", q: "Apa kepanjangan PMB?", type: "mc", opts: ["Penerimaan Mahasiswa Baru", "Program Mahasiswa Berprestasi", "Penilaian Mahasiswa Baru", "Pendaftaran Masa Belajar"], ans: 0 },
+      { cat: "📝 PMB & Beasiswa", q: "Benar atau Salah: Daftar kuliah di UMC bisa melalui jalur PMB?", type: "mc", opts: ["Benar", "Salah"], ans: 0 },
+      { cat: "📝 PMB & Beasiswa", q: "Sebutkan salah satu keuntungan kuliah dengan beasiswa!", type: "mc", opts: ["Mengurangi biaya kuliah", "Dapat mobil gratis", "Bebas ujian selamanya", "Lulus tanpa skripsi"], ans: 0 },
+      { cat: "📝 PMB & Beasiswa", q: "Apa yang biasanya harus dipersiapkan saat daftar kuliah?", type: "mc", opts: ["Dokumen pendaftaran", "Surat rekomendasi presiden", "Piagam Nobel", "Paspor luar negeri"], ans: 0 },
+      { cat: "📝 PMB & Beasiswa", q: "Mengapa siswa perlu mencari informasi kampus sebelum mendaftar?", type: "mc", opts: ["Agar tahu jurusan, biaya, fasilitas, prospek", "Tidak perlu cari info", "Ikut-ikutan teman saja", "Tinggal pilih yang terdekat"], ans: 0 },
+      { cat: "📝 PMB & Beasiswa", q: "(Fun) Kalau kuliah impian sudah di depan mata, langkah pertama apa? 😆", type: "mc", opts: ["Rebahan dulu", "Daftar PMB", "Posting di Instagram dulu", "Nunggu tahun depan"], ans: 1 },
+      { cat: "📝 PMB & Beasiswa", q: "Benar atau Salah: UMC menyediakan informasi PMB untuk calon mahasiswa?", type: "mc", opts: ["Benar", "Salah"], ans: 0 },
+      { cat: "📝 PMB & Beasiswa", q: "Sebutkan salah satu alasan memilih kampus!", type: "mc", opts: ["Jurusan, fasilitas, biaya, lokasi, akreditasi", "Warna gedungnya bagus", "Ada WiFi gratis saja", "Dekat mall saja"], ans: 0 },
+      { cat: "📝 PMB & Beasiswa", q: "Apa manfaat datang ke acara Kenal UMC Lebih Dekat?", type: "mc", opts: ["Mengenal kampus lebih dekat", "Dapat ijazah langsung", "Langsung jadi mahasiswa", "Tidak ada manfaat"], ans: 0 },
+      { cat: "📝 PMB & Beasiswa", q: "(Challenge) Sebutkan 2 hal yang harus dipertimbangkan sebelum memilih jurusan!", type: "free", hint: "Sebutkan minimal 2 hal, misal: minat, prospek kerja..." },
+      { cat: "📝 PMB & Beasiswa", q: "(Fun) Kalau disuruh pilih:\na. Jurusan sesuai passion\nb. Ikut teman\nc. Ikut kata tetangga 😆", type: "mc", opts: ["a. Sesuai passion", "b. Ikut teman", "c. Ikut kata tetangga"], ans: 0 },
+      { cat: "📝 PMB & Beasiswa", q: "Apa tujuan utama PMB?", type: "mc", opts: ["Menerima calon mahasiswa baru", "Mengurangi jumlah mahasiswa", "Tutup kampus", "Menaikkan harga SPP"], ans: 0 },
+      { cat: "📝 PMB & Beasiswa", q: "Mengapa beasiswa penting bagi mahasiswa?", type: "mc", opts: ["Membantu biaya pendidikan", "Tidak penting sama sekali", "Hanya untuk orang kaya", "Menambah hutang"], ans: 0 },
+      { cat: "📝 PMB & Beasiswa", q: "(Lucu) Kalau keterima kampus impian, reaksi pertama apa? 😆", type: "free", hint: "Bebas jawab!" },
+      { cat: "📝 PMB & Beasiswa", q: "Setelah lulus SMA/SMK, apa rencana kamu? 🌟", type: "free", hint: "Tulis rencanamu..." },
+
+      // ── SECTION 5: FUN FACTS UMC ──
+      { cat: "⭐ Fun Facts UMC", q: "Apa kepanjangan dari UMC?", type: "mc", opts: ["Universitas Muhammadiyah Cirebon", "Universitas Merdeka Cirebon", "United Media Corporation", "Universitas Maju Cerdas"], ans: 0 },
+      { cat: "⭐ Fun Facts UMC", q: "UMC berada di kota apa?", type: "mc", opts: ["Bandung", "Cirebon", "Jakarta", "Semarang"], ans: 1 },
+      { cat: "⭐ Fun Facts UMC", q: "(Fun) Kalau masuk UMC, tim kamu apa?\na. Anak rajin\nb. Anak organisasi\nc. Anak nongkrong kantin 😆", type: "free", hint: "Pilih a, b, atau c..." },
+      { cat: "⭐ Fun Facts UMC", q: "Benar atau Salah: UMC adalah kampus Muhammadiyah?", type: "mc", opts: ["Benar", "Salah"], ans: 0 },
+      { cat: "⭐ Fun Facts UMC", q: "Apa tujuan utama kamu kuliah? 🎯", type: "free", hint: "Tulis tujuanmu..." },
+      { cat: "⭐ Fun Facts UMC", q: "(Fun) Kalau dapat tugas kelompok, kamu tipe yang mana? 😆\na. Leader\nb. Desainer PPT\nc. Presentasi\nd. Hilang saat deadline", type: "free", hint: "Pilih a, b, c, atau d..." },
+      { cat: "⭐ Fun Facts UMC", q: "Sebutkan satu hal yang membuat kamu tertarik masuk kampus! ✨", type: "free", hint: "Tulis alasanmu..." },
+      { cat: "⭐ Fun Facts UMC", q: "Apa harapan kamu saat kuliah nanti? 🌟", type: "free", hint: "Tulis harapanmu..." },
+      { cat: "⭐ Fun Facts UMC", q: "(Challenge) Sebutkan minimal 2 hal yang kamu tahu tentang UMC dari acara ini!", type: "free", hint: "Sebutkan minimal 2 hal..." },
+      { cat: "⭐ Fun Facts UMC", q: "(Lucu) Kalau ketemu dosen killer, strategi kamu apa? 😆", type: "mc", opts: ["Rajin & disiplin belajar", "Pindah kelas", "Berdoa saja", "Langsung drop out"], ans: 0 },
+      { cat: "⭐ Fun Facts UMC", q: "Menurut kamu, kuliah itu penting tidak?", type: "mc", opts: ["Penting", "Tidak penting", "Tidak tahu", "Tergantung cuaca"], ans: 0 },
+      { cat: "⭐ Fun Facts UMC", q: "(Fun) Kalau disuruh pilih:\na. Banyak teman\nb. IPK bagus\nc. Dua-duanya 😆", type: "mc", opts: ["a. Banyak teman", "b. IPK bagus", "c. Dua-duanya"], ans: 2 },
+      { cat: "⭐ Fun Facts UMC", q: "Apa cita-cita kamu setelah lulus kuliah? 🚀", type: "free", hint: "Tulis cita-citamu..." },
+      { cat: "⭐ Fun Facts UMC", q: "Menurut kamu, hal paling seru saat kuliah itu apa? 🎉", type: "free", hint: "Tulis jawabanmu..." },
+      { cat: "⭐ Fun Facts UMC", q: "(Closing Fun) Siap jadi bagian keluarga besar UMC? 🔥", type: "mc", opts: ["Siappp! 🔥", "Belum yakin", "Pikir-pikir dulu"], ans: 0 },
+    ];
+
+    /* ════════════════════════════════════════════════════════
+       PRIZES — Hadiah TERSEMBUNYI di roda (hanya ? tampil)
+       prob = bobot relatif. Pulpen & Stiker tinggi, Kaos rendah.
+    ════════════════════════════════════════════════════════ */
+    const PRIZES = [
+      { name: "PULPEN UMC", icon: "✏️", color: "#CC0001", prob: 28, rarity: "common", msg: "Pulpen kece berlogo UMC siap menemani catatanmu! 📝" },
+      { name: "STIKER UMC", icon: "🎨", color: "#007A4D", prob: 25, rarity: "common", msg: "Stiker keren bertema UMC untuk semangat kampusmu! ✨" },
+      { name: "GANTUNGAN KUNCI", icon: "🔑", color: "#FFC72C", prob: 22, rarity: "common", msg: "Gantungan kunci resmi kampus Universitas Muhammadiyah Cirebon!" },
+      { name: "KALENDER UMC", icon: "📅", color: "#3B82F6", prob: 12, rarity: "uncommon", msg: "Kalender UMC edisi khusus untuk rencanamu setahun ke depan! 📆" },
+      { name: "GELAS UMC", icon: "☕", color: "#8B5CF6", prob: 8, rarity: "uncommon", msg: "Gelas edisi khusus Universitas Muhammadiyah Cirebon! Minum semangat!" },
+      { name: "KAOS UMC", icon: "👕", color: "#FF6EB4", prob: 5, rarity: "rare", msg: "JACKPOT! Kaos eksklusif UMC hanya untuk kamu yang beruntung! 🏆" },
+    ];
+
+    // Build cumulative probability
+    const PRIZE_CUM = [];
+    let _c = 0;
+    PRIZES.forEach(p => { _c += p.prob; PRIZE_CUM.push(_c); });
+    const PRIZE_TOTAL = _c;
+
+    function pickPrize() {
+      const r = Math.random() * PRIZE_TOTAL;
+      for (let i = 0; i < PRIZE_CUM.length; i++) if (r < PRIZE_CUM[i]) return i;
+      return PRIZES.length - 1;
+    }
+
+    // Segment colors for wheel (hidden — no labels, just ? marks)
+    const SEG_BG = [
+      "#CC0001", "#8B0000", "#A50001", "#CC0001", "#750000", "#BB0001"
+    ];
+
+    /* ════════════════════════════════════════════════════════
+       STATE
+    ════════════════════════════════════════════════════════ */
+    let currentQ = null;
+    let quizAnswered = false;
+    let wheelSpinning = false;
+    let wheelAngle = 0;
+
+    /* ════════════════════════════════════════════════════════
+       PARTICLE SYSTEM
+    ════════════════════════════════════════════════════════ */
+    const pCanvas = document.getElementById('particles');
+    const pCtx = pCanvas.getContext('2d');
+    let particles = [];
+
+    function initParticles() {
+      pCanvas.width = window.innerWidth;
+      pCanvas.height = window.innerHeight;
+      particles = [];
+      const count = Math.floor(window.innerWidth / 9);
+      for (let i = 0; i < count; i++) {
+        particles.push({
+          x: Math.random() * pCanvas.width,
+          y: Math.random() * pCanvas.height,
+          r: Math.random() * 2.8 + 0.4,
+          speed: Math.random() * 0.45 + 0.08,
+          opacity: Math.random() * 0.5 + 0.08,
+          ci: Math.floor(Math.random() * 5),
+          dx: (Math.random() - 0.5) * 0.25,
+        });
+      }
+    }
+    const P_COLORS = ['204,0,1', '255,100,30', '255,180,0', '255,255,255', '255,45,85'];
+    function animParticles() {
+      pCtx.clearRect(0, 0, pCanvas.width, pCanvas.height);
+      particles.forEach(p => {
+        p.y -= p.speed;
+        p.x += p.dx;
+        if (p.y < -6) { p.y = pCanvas.height + 6; p.x = Math.random() * pCanvas.width; }
+        if (p.x < -6) p.x = pCanvas.width + 6;
+        if (p.x > pCanvas.width + 6) p.x = -6;
+        pCtx.beginPath();
+        pCtx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
+        if (p.r > 1.8) {
+          pCtx.shadowColor = `rgba(${P_COLORS[p.ci]},0.8)`;
+          pCtx.shadowBlur = 6;
+        }
+        pCtx.fillStyle = `rgba(${P_COLORS[p.ci]},${p.opacity})`;
+        pCtx.fill();
+        pCtx.shadowBlur = 0;
+      });
+      requestAnimationFrame(animParticles);
+    }
+    window.addEventListener('resize', initParticles);
+    initParticles();
+    animParticles();
+
+    /* ════════════════════════════════════════════════════════
+       SCREEN NAVIGATION
+    ════════════════════════════════════════════════════════ */
+    function showScreen(id) {
+      document.querySelectorAll('.screen').forEach(s => s.classList.remove('active'));
+      document.getElementById(id).classList.add('active');
+      window.scrollTo(0, 0);
+    }
+    function goToQuiz() {
+      loadQuestion();
+      showScreen('quiz');
+    }
+    function goToWheel() {
+      drawWheel(0);
+      showScreen('wheel');
+      wheelAngle = 0;
+      wheelSpinning = false;
+      document.getElementById('spinCenterBtn').disabled = false;
+      document.getElementById('spinAltBtn').disabled = false;
+      document.getElementById('spinStatus').textContent = 'Tekan tombol untuk memutar roda! 🎉';
+    }
+    function backToLanding() {
+      closeModal();
+      showScreen('landing');
+    }
+
+    /* ════════════════════════════════════════════════════════
+       QUIZ LOGIC
+    ════════════════════════════════════════════════════════ */
+    let usedIndices = [];
+
+    function getRandomQuestion() {
+      if (usedIndices.length >= QUIZ_DATA.length) usedIndices = [];
+      let idx;
+      do { idx = Math.floor(Math.random() * QUIZ_DATA.length); } while (usedIndices.includes(idx));
+      usedIndices.push(idx);
+      return { ...QUIZ_DATA[idx], idx };
+    }
+
+    function loadQuestion() {
+      currentQ = getRandomQuestion();
+      quizAnswered = false;
+
+      const letters = ['A', 'B', 'C', 'D'];
+      document.getElementById('qCategory').textContent = currentQ.cat;
+      document.getElementById('qNumber').textContent = `Soal #${currentQ.idx + 1} dari ${QUIZ_DATA.length}`;
+      document.getElementById('qText').textContent = currentQ.q;
+
+      const fb = document.getElementById('quizFeedback');
+      fb.className = 'quiz-feedback';
+      fb.textContent = '';
+
+      const nextBtn = document.getElementById('quizNextBtn');
+      nextBtn.classList.remove('show');
+      nextBtn.onclick = null;
+
+      const optsEl = document.getElementById('qOptions');
+      const inputWrap = document.getElementById('qInputWrap');
+
+      if (currentQ.type === 'mc') {
+        optsEl.innerHTML = '';
+        inputWrap.style.display = 'none';
+        currentQ.opts.forEach((opt, i) => {
+          const btn = document.createElement('button');
+          btn.className = 'q-opt';
+          btn.innerHTML = `<span class="q-opt-letter">${letters[i]}</span>${opt}`;
+          btn.onclick = () => checkMCAnswer(i, btn);
+          optsEl.appendChild(btn);
+        });
+      } else {
+        optsEl.innerHTML = '';
+        inputWrap.style.display = 'flex';
+        const inp = document.getElementById('qInput');
+        inp.value = '';
+        inp.className = 'q-input';
+        inp.disabled = false;
+        inp.placeholder = currentQ.hint || 'Ketik jawabanmu...';
+        document.getElementById('qSubmit').disabled = false;
+        inp.onkeydown = (e) => { if (e.key === 'Enter') checkFillAnswer(); };
+      }
+    }
+
+    function checkMCAnswer(chosen, btn) {
+      if (quizAnswered) return;
+      quizAnswered = true;
+
+      const allOpts = document.querySelectorAll('.q-opt');
+      allOpts.forEach(o => o.classList.add('disabled'));
+
+      const fb = document.getElementById('quizFeedback');
+      const nextBtn = document.getElementById('quizNextBtn');
+
+      if (chosen === currentQ.ans) {
+        btn.classList.remove('disabled');
+        btn.classList.add('correct');
+        fb.textContent = '✅ BENAR! Kamu bisa memutar roda hadiah!';
+        fb.className = 'quiz-feedback correct show';
+        nextBtn.textContent = '🎡 PUTAR RODA HADIAH!';
+        nextBtn.classList.add('show');
+        nextBtn.onclick = goToWheel;
+      } else {
+        btn.classList.remove('disabled');
+        btn.classList.add('wrong');
+        allOpts[currentQ.ans].classList.remove('disabled');
+        allOpts[currentQ.ans].classList.add('correct');
+        fb.textContent = '❌ Salah! Jawaban yang benar ditampilkan di atas.';
+        fb.className = 'quiz-feedback wrong show';
+        nextBtn.textContent = '🔄 COBA SOAL LAIN';
+        nextBtn.classList.add('show');
+        nextBtn.onclick = loadQuestion;
+      }
+    }
+
+    function checkFillAnswer() {
+      if (quizAnswered) return;
+      const inp = document.getElementById('qInput');
+      const val = inp.value.trim();
+      if (!val) { inp.style.borderColor = 'var(--red)'; setTimeout(() => inp.style.borderColor = '', 500); return; }
+
+      quizAnswered = true;
+      inp.disabled = true;
+      document.getElementById('qSubmit').disabled = true;
+
+      const fb = document.getElementById('quizFeedback');
+      const nextBtn = document.getElementById('quizNextBtn');
+
+      // Free answer — always accepted (MC-style check if applicable)
+      inp.classList.add('correct');
+      fb.textContent = '✅ BENAR! Kamu bisa memutar roda hadiah!';
+      fb.className = 'quiz-feedback correct show';
+      nextBtn.textContent = '🎡 PUTAR RODA HADIAH!';
+      nextBtn.classList.add('show');
+      nextBtn.onclick = goToWheel;
+    }
+
+    function skipQuestion() {
+      loadQuestion();
+    }
+
+    /* ════════════════════════════════════════════════════════
+       SPIN WHEEL — semua segmen tampil sebagai "?" (hidden)
+    ════════════════════════════════════════════════════════ */
+    function drawWheel(angle) {
+      const canvas = document.getElementById('wheelCanvas');
+      const ctx = canvas.getContext('2d');
+      const n = PRIZES.length;
+      const cx = canvas.width / 2;
+      const cy = canvas.height / 2;
+      const r = cx - 4;
+      const seg = (2 * Math.PI) / n;
+
+      // Bright carnival segment color pairs [light, dark]
+      const SEG_PAIRS = [
+        ['#FF2D55', '#FF6B8A'],
+        ['#FF8C00', '#FFB347'],
+        ['#FFD700', '#FFEF62'],
+        ['#00C48C', '#00E5A0'],
+        ['#00C8FF', '#74E3FF'],
+        ['#A855F7', '#C084FC'],
+      ];
+
+      ctx.clearRect(0, 0, canvas.width, canvas.height);
+
+      for (let i = 0; i < n; i++) {
+        const sa = angle + i * seg - Math.PI / 2;
+        const ea = sa + seg;
+        const mid = sa + seg / 2;
+        const [c1, c2] = SEG_PAIRS[i % SEG_PAIRS.length];
+
+        // Gradient fill
+        const gradient = ctx.createLinearGradient(
+          cx + Math.cos(mid) * r * 0.1, cy + Math.sin(mid) * r * 0.1,
+          cx + Math.cos(mid) * r, cy + Math.sin(mid) * r
+        );
+        gradient.addColorStop(0, c1);
+        gradient.addColorStop(1, c2);
+
+        ctx.beginPath();
+        ctx.moveTo(cx, cy);
+        ctx.arc(cx, cy, r, sa, ea);
+        ctx.closePath();
+        ctx.fillStyle = gradient;
+        ctx.fill();
+        ctx.strokeStyle = 'rgba(255,255,255,0.7)';
+        ctx.lineWidth = 2.5;
+        ctx.stroke();
+
+        // Sparkle dot near edge
+        ctx.save();
+        ctx.translate(cx, cy);
+        ctx.rotate(mid);
+        ctx.beginPath();
+        ctx.arc(r - 18, 0, 5, 0, Math.PI * 2);
+        ctx.fillStyle = 'rgba(255,255,255,0.75)';
+        ctx.fill();
+
+        // Big "?" label
+        ctx.font = `900 ${Math.floor(r * 0.23)}px 'Poppins', sans-serif`;
+        ctx.fillStyle = 'rgba(255,255,255,0.95)';
+        ctx.textAlign = 'center';
+        ctx.textBaseline = 'middle';
+        ctx.shadowColor = 'rgba(0,0,0,0.3)';
+        ctx.shadowBlur = 8;
+        ctx.fillText('?', r * 0.56, 0);
+        ctx.restore();
+      }
+
+      // Outer ring
+      ctx.beginPath();
+      ctx.arc(cx, cy, r, 0, Math.PI * 2);
+      const ringGrad = ctx.createLinearGradient(0, 0, canvas.width, canvas.height);
+      ringGrad.addColorStop(0, '#FF2D55');
+      ringGrad.addColorStop(0.25, '#FFD700');
+      ringGrad.addColorStop(0.5, '#00C8FF');
+      ringGrad.addColorStop(0.75, '#A855F7');
+      ringGrad.addColorStop(1, '#FF2D55');
+      ctx.strokeStyle = ringGrad;
+      ctx.lineWidth = 8;
+      ctx.shadowColor = 'rgba(255,255,255,0.5)';
+      ctx.shadowBlur = 16;
+      ctx.stroke();
+      ctx.shadowBlur = 0;
+
+      // Center circle
+      const hubGrad = ctx.createRadialGradient(cx, cy, 0, cx, cy, 34);
+      hubGrad.addColorStop(0, '#fff');
+      hubGrad.addColorStop(1, '#f0e0ff');
+      ctx.beginPath();
+      ctx.arc(cx, cy, 34, 0, Math.PI * 2);
+      ctx.fillStyle = hubGrad;
+      ctx.fill();
+      ctx.strokeStyle = '#FF2D55';
+      ctx.lineWidth = 4;
+      ctx.stroke();
+    }
+
+    function spinWheel() {
+      if (wheelSpinning) return;
+      wheelSpinning = true;
+
+      document.getElementById('spinCenterBtn').disabled = true;
+      document.getElementById('spinAltBtn').disabled = true;
+      document.getElementById('spinStatus').textContent = '🌀 Roda berputar… siapa beruntung?';
+
+      const prizeIdx = pickPrize();
+      const n = PRIZES.length;
+      const segAngle = (2 * Math.PI) / n;
+      const extraSpins = 5 + Math.floor(Math.random() * 4);
+      const targetOffset = (2 * Math.PI) - (prizeIdx * segAngle) - (segAngle / 2);
+      const totalSpin = extraSpins * 2 * Math.PI + targetOffset;
+      const duration = 5500 + Math.random() * 2000;
+      let startTime = null;
+      const startAngle = wheelAngle;
+
+      function easeOut(t) { return 1 - Math.pow(1 - t, 4); }
+
+      function animate(ts) {
+        if (!startTime) startTime = ts;
+        const elapsed = ts - startTime;
+        const progress = Math.min(elapsed / duration, 1);
+        wheelAngle = startAngle + totalSpin * easeOut(progress);
+        drawWheel(wheelAngle);
+        if (progress < 1) {
+          requestAnimationFrame(animate);
+        } else {
+          wheelAngle = startAngle + totalSpin;
+          drawWheel(wheelAngle);
+          wheelSpinning = false;
+          setTimeout(() => showPrize(PRIZES[prizeIdx]), 500);
+        }
+      }
+
+      requestAnimationFrame(animate);
+    }
+
+    /* ════════════════════════════════════════════════════════
+       WIN MODAL — hadiah terungkap di sini
+    ════════════════════════════════════════════════════════ */
+    function showPrize(prize) {
+      document.getElementById('modalIcon').textContent = prize.icon;
+      document.getElementById('modalPrizeName').textContent = prize.name;
+      document.getElementById('modalMsg').textContent = prize.msg;
+
+      const rarityEl = document.getElementById('modalRarity');
+      if (prize.rarity === 'rare') {
+        rarityEl.textContent = '🏆 SUPER RARE! Jackpot!';
+        rarityEl.className = 'modal-rarity rare';
+        rarityEl.style.display = 'inline-block';
+      } else if (prize.rarity === 'uncommon') {
+        rarityEl.textContent = '✨ Tidak Biasa – Beruntung kamu!';
+        rarityEl.className = 'modal-rarity uncommon';
+        rarityEl.style.display = 'inline-block';
+      } else {
+        rarityEl.textContent = '🟢 Hadiah Keren!';
+        rarityEl.className = 'modal-rarity common';
+        rarityEl.style.display = 'inline-block';
+      }
+
+      document.getElementById('spinStatus').textContent = `🎉 Selamat! Kamu mendapat: ${prize.name}!`;
+      launchConfetti();
+      document.getElementById('winModal').classList.add('active');
+    }
+
+    function closeModal() {
+      document.getElementById('winModal').classList.remove('active');
+    }
+
+    function launchConfetti() {
+      const box = document.getElementById('modalBox');
+      const colors = ['#CC0001', '#FFD700', '#fff', '#22C55E', '#3B82F6', '#8B5CF6', '#FF6B6B'];
+      // Clear old pieces
+      box.querySelectorAll('.confetti-piece').forEach(p => p.remove());
+      for (let i = 0; i < 36; i++) {
+        const piece = document.createElement('div');
+        piece.className = 'confetti-piece';
+        const tx = (Math.random() - 0.5) * 340;
+        const ty = (Math.random() * -220) - 60;
+        piece.style.cssText = `
+        left:${35 + Math.random() * 30}%;top:30%;
+        background:${colors[Math.floor(Math.random() * colors.length)]};
+        --tx:${tx}px;--ty:${ty}px;
+        animation-delay:${Math.random() * 0.5}s;
+        animation-duration:${1 + Math.random()}s;
+        transform:rotate(${Math.random() * 360}deg);
+      `;
+        box.appendChild(piece);
+        setTimeout(() => piece.remove(), 2200);
+      }
+    }
+  </script>
+</body>
+
+</html>
